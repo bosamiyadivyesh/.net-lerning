@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Placement Dashboard</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav">
+            <a class="brand" asp-controller="Placement" asp-action="Index">Placement Dashboard</a>
+            <nav>
+                <a asp-controller="Placement" asp-action="Index">Dashboard</a>
+                <a asp-controller="Placement" asp-action="Create">Add Student</a>
+                <a asp-controller="Placement" asp-action="Report">Reports</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container page">
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert">@TempData["Message"]</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="container footer">ASP.NET Core MVC • Placement Management Module</footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,10 @@
+@model Placement
+@{ ViewData["Title"] = "Delete Student"; }
+<h1>Delete Student</h1>
+<div class="panel">
+    <p>Are you sure you want to delete <strong>@Model.StudentName</strong> (@Model.EnrollmentNo)?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn danger">Yes, Delete</button>
+        <a asp-action="Index" class="btn secondary">Cancel</a>
+    </form>
+</div>

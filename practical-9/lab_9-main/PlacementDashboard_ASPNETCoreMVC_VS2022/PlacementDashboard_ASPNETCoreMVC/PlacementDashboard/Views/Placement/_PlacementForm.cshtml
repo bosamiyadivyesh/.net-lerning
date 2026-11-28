@@ -1,0 +1,13 @@
+@model Placement
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="form-grid">
+    <div><label asp-for="StudentName"></label><input asp-for="StudentName" /><span asp-validation-for="StudentName"></span></div>
+    <div><label asp-for="EnrollmentNo"></label><input asp-for="EnrollmentNo" /><span asp-validation-for="EnrollmentNo"></span></div>
+    <div><label asp-for="Department"></label><input asp-for="Department" /><span asp-validation-for="Department"></span></div>
+    <div><label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"></span></div>
+    <div><label asp-for="CompanyName"></label><input asp-for="CompanyName" /></div>
+    <div><label asp-for="PackageLpa"></label><input asp-for="PackageLpa" type="number" step="0.01" min="0" /><span asp-validation-for="PackageLpa"></span></div>
+    <div><label asp-for="Status"></label><select asp-for="Status"><option>Placed</option><option>Not Placed</option></select><span asp-validation-for="Status"></span></div>
+    <div><label asp-for="PlacementDate"></label><input asp-for="PlacementDate" type="date" /></div>
+</div>
+<div class="form-actions"><button class="btn primary" type="submit">Save Record</button><a class="btn secondary" asp-action="Index">Cancel</a></div>

@@ -1,0 +1,8 @@
+@model Placement
+@{ ViewData["Title"] = "Edit Student"; }
+<h1>Edit Student</h1>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="panel">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_PlacementForm" model="Model" />
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,8 @@
+@model Placement
+@{ ViewData["Title"] = "Add Student"; }
+<h1>Add Student</h1>
+<p class="muted">Enter student and placement details.</p>
+<form asp-action="Create" method="post" class="panel">
+    <partial name="_PlacementForm" model="Model" />
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
