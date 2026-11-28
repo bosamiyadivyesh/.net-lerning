@@ -1,0 +1,22 @@
+@model IEnumerable<Placement>
+@{ ViewData["Title"] = "Placement Report"; var placed = Model.Count(x => x.Status == "Placed"); }
+<div class="page-heading">
+    <div><p class="eyebrow">REPORTS</p><h1>Placement Report</h1><p class="muted">Summary and complete student placement details.</p></div>
+    <div class="report-actions"><a class="btn secondary" asp-action="ExportCsv">Export CSV</a><button class="btn primary" onclick="window.print()">Print Report</button></div>
+</div>
+<div class="report-summary">
+    <div><span>Total Students</span><strong>@Model.Count()</strong></div>
+    <div><span>Placed</span><strong>@placed</strong></div>
+    <div><span>Placement Rate</span><strong>@(Model.Any() ? (placed * 100.0 / Model.Count()).ToString("0.0") : "0.0")%</strong></div>
+</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Enrollment No.</th><th>Student Name</th><th>Department</th><th>Company</th><th>Package (LPA)</th><th>Status</th><th>Date</th></tr></thead>
+<tbody>
+@foreach (var p in Model)
+{
+<tr><td>@p.EnrollmentNo</td><td>@p.StudentName</td><td>@p.Department</td><td>@(p.CompanyName ?? "—")</td><td>@p.PackageLpa.ToString("0.00")</td><td>@p.Status</td><td>@(p.PlacementDate?.ToString("dd-MM-yyyy") ?? "—")</td></tr>
+}
+</tbody>
+</table>
+</div>
