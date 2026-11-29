@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Campus | Service Portal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SC</div>
+        <div><b>Smart Campus</b><small>Service Portal</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-item" href="#insights"><span>◔</span> Insights</a>
+      <a class="nav-item" href="#requests"><span>▤</span> Service Requests</a>
+      <a class="nav-item" href="#announcements"><span>◉</span> Announcements</a>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <b>Need assistance?</b>
+          <p>Raise a service request and our campus team will help you.</p>
+          <button onclick="openModal()">Create request ↗</button>
+        </div>
+        <div class="user">
+          <div class="avatar">BS</div>
+          <div><b>Brij Sheth</b><small>Student · 92400120404</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">MARWADI UNIVERSITY / CAMPUS SERVICES</span>
+          <h1>Campus Service Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+          <button class="primary" onclick="openModal()">＋ New Request</button>
+        </div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <span class="welcome-tag">STUDENT SERVICE CENTER</span>
+          <h2>Good day, Brij <span>✦</span></h2>
+          <p>One place for campus support, service requests and updates.</p>
+        </div>
+        <div class="welcome-art">⌂<span>✦</span></div>
+      </section>
+
+      <section id="dashboard" class="stats">
+        <article class="stat">
+          <div class="stat-top"><span>Total Requests</span><span class="stat-icon purple">▤</span></div>
+          <strong id="totalCount">0</strong><small>All submitted requests</small>
+        </article>
+        <article class="stat">
+          <div class="stat-top"><span>Submitted</span><span class="stat-icon blue">◷</span></div>
+          <strong id="submittedCount">0</strong><small>Waiting for review</small>
+        </article>
+        <article class="stat">
+          <div class="stat-top"><span>In Progress</span><span class="stat-icon orange">↻</span></div>
+          <strong id="progressCount">0</strong><small>Being handled by staff</small>
+        </article>
+        <article class="stat">
+          <div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div>
+          <strong id="resolvedCount">0</strong><small>Successfully completed</small>
+        </article>
+        <article class="stat clickable" onclick="filterOverdue()" title="Show overdue requests">
+          <div class="stat-top"><span>Overdue (SLA)</span><span class="stat-icon red">!</span></div>
+          <strong id="overdueCount">0</strong><small>Past target resolution time</small>
+        </article>
+        <article class="stat">
+          <div class="stat-top"><span>Avg. Rating</span><span class="stat-icon amber">★</span></div>
+          <strong id="avgRating">–</strong><small id="ratingNote">No feedback yet</small>
+        </article>
+      </section>
+
+      <section id="insights" class="panel">
+        <div class="panel-head">
+          <div><h3>Service Insights</h3><p>Requests by category and resolution performance</p></div>
+          <span class="live"><i></i> Live data</span>
+        </div>
+        <div class="insight-grid">
+          <div id="categoryBars" class="bars"></div>
+          <div class="insight-side">
+            <div class="ring" id="ring"><span id="ringText">0%</span></div>
+            <b>Resolution rate</b>
+            <small id="avgHours">Avg. resolution time: –</small>
+          </div>
+        </div>
+      </section>
+
+      <section id="requests" class="panel">
+        <div class="panel-head">
+          <div><h3>Service Requests</h3><p>Track and manage campus service requests</p></div>
+          <div class="head-actions">
+            <button class="secondary small" onclick="exportCsv()">⇩ Export CSV</button>
+          </div>
+        </div>
+        <div class="filters">
+          <input id="searchBox" placeholder="⌕  Search by student, ID, subject or staff..." oninput="debouncedLoad()" />
+          <select id="statusFilter" onchange="resetPage()" aria-label="Status">
+            <option>All</option><option>Submitted</option><option>In Progress</option><option>Resolved</option><option>Rejected</option>
+          </select>
+          <select id="categoryFilter" onchange="resetPage()" aria-label="Category">
+            <option>All</option><option>IT Support</option><option>Maintenance</option><option>Library</option><option>Hostel</option><option>Transport</option><option>Other</option>
+          </select>
+          <select id="priorityFilter" onchange="resetPage()" aria-label="Priority">
+            <option value="All">All priorities</option><option>High</option><option>Medium</option><option>Low</option>
+          </select>
+          <select id="sortBy" onchange="resetPage()" aria-label="Sort">
+            <option value="created|desc">Newest first</option>
+            <option value="created|asc">Oldest first</option>
+            <option value="priority|desc">Priority: high → low</option>
+            <option value="due|asc">Due soonest</option>
+            <option value="student|asc">Student A → Z</option>
+          </select>
+        </div>
+        <div id="overdueChip" class="chip" hidden>Showing overdue only <button onclick="filterOverdue(false)">×</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>REQUEST</th><th>STUDENT</th><th>CATEGORY</th><th>DATE</th><th>DUE</th><th>PRIORITY</th><th>STATUS</th><th>ACTION</th></tr>
+            </thead>
+            <tbody id="requestRows"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty" hidden>No requests found. Create a new request to get started.</div>
+        <div class="pager">
+          <small id="pageInfo"></small>
+          <div>
+            <button class="secondary small" id="prevBtn" onclick="changePage(-1)">← Prev</button>
+            <button class="secondary small" id="nextBtn" onclick="changePage(1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="announcements" class="bottom-grid">
+        <div class="panel announcement">
+          <div class="panel-head">
+            <div><h3>Campus Announcements</h3><p>Important service updates</p></div>
+            <button class="secondary small" onclick="toggleAnnForm()">＋ Post</button>
+          </div>
+          <form id="annForm" class="ann-form" hidden>
+            <input name="title" placeholder="Title" maxlength="80" required />
+            <textarea name="message" placeholder="Message (min 5 characters)" rows="2" minlength="5" maxlength="300" required></textarea>
+            <div class="ann-row">
+              <input name="source" placeholder="Source" maxlength="60" value="Campus Services" required />
+              <select name="level"><option>Info</option><option>Warning</option><option>Urgent</option></select>
+              <button class="primary small" type="submit">Publish</button>
+            </div>
+          </form>
+          <div id="annList"></div>
+        </div>
+        <div class="panel quick">
+          <h3>Quick Service Categories</h3>
+          <p>Choose a category when raising a request.</p>
+          <div class="category-grid">
+            <button onclick="openModal('IT Support')"><span>⌘</span>IT Support</button>
+            <button onclick="openModal('Maintenance')"><span>⚒</span>Maintenance</button>
+            <button onclick="openModal('Library')"><span>▣</span>Library</button>
+            <button onclick="openModal('Transport')"><span>⌁</span>Transport</button>
+            <button onclick="openModal('Hostel')"><span>⌂</span>Hostel</button>
+            <button onclick="openModal('Other')"><span>＋</span>Other</button>
+          </div>
+        </div>
+      </section>
+      <footer>© 2026 Smart Campus Service Portal <span>DN-11 · ASP.NET Core Web API</span></footer>
+    </main>
+
+    <div id="requestModal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div><span class="eyebrow">CAMPUS SUPPORT</span><h2>Submit a Service Request</h2><p>Tell us what you need help with.</p></div>
+          <button class="close" onclick="closeModal()">×</button>
+        </div>
+        <form id="requestForm">
+          <div class="form-grid">
+            <label>Student Name<input name="studentName" required maxlength="80" value="Brij Sheth" /></label>
+            <label>Enrollment Number<input name="enrollmentNo" required maxlength="20" value="92400120404" /></label>
+            <label>Email Address<input name="email" type="email" required value="brij@example.com" /></label>
+            <label>Service Category
+              <select name="category" id="formCategory">
+                <option>IT Support</option><option>Maintenance</option><option>Library</option><option>Hostel</option><option>Transport</option><option>Other</option>
+              </select>
+            </label>
+            <label class="full">Request Subject<input name="subject" maxlength="100" required placeholder="Briefly describe the issue" /></label>
+            <label>Priority
+              <select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select>
+            </label>
+            <label class="full">Description
+              <textarea name="description" required minlength="10" maxlength="700" rows="4" placeholder="Provide details so the campus team can assist you..."></textarea>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="secondary" onclick="closeModal()">Cancel</button>
+            <button class="primary" type="submit">Submit Request →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="detailModal" class="modal" aria-hidden="true">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <div><span class="eyebrow">REQUEST DETAILS</span><h2 id="detailTitle">Request</h2></div>
+          <button class="close" onclick="closeDetail()">×</button>
+        </div>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
